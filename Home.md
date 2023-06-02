@@ -47,6 +47,8 @@ Options:
         2. Inserts source info (type and block hash) into QR code
 
 ### `% metadata-cli check-deployment`
+This compares the a freshly generated `data.json` against the same file fetched from the live portal to see if it is up-to-date or needs to be redeployed.
+
 1. Generates the contents of a `data.json` and compares the generated file with the hosted `data.json` stored at the root of the homepage specified in `package.json`; for example: https://metadata.frequency.xyz/data.json
 2. If generated vs hosted `data.json` mismatch, `exit(12)`
 
