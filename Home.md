@@ -125,7 +125,7 @@ This job uses a branch of the format: `auto-signed-<year>-<month>-<day>`. The br
     - Upon merging, the Deploy Main workflow should kick off, resulting in an update push to the Frequency Metadata Portal
     - *NOTE* The `auto-signed-<year>-<month>-<day>` branch must be deleted on merge. If a dangling auto-sign branch exists, it will be checked out by the Auto Sign workflow and may cause confusion as auto-signing will not run against `main`.
 #### check-deployment job
-The purpose of `check-deployment` is to keep the data.json up to date
+The purpose of `check-deployment` is to keep the `data.json` up to date
 1. Compares GitHub pages hosted https://metadata.frequency.xyz/data.json vs RPC fetched specs from the node
 2. If the hosted vs fetched specs differ
     - Runs the collector to build a new `data.json`
