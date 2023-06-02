@@ -2,7 +2,7 @@
 
 ## Overview
 
-The *Frequency Metadata Portal* is a website that shows users the latest metadata for the *Frequency* blockchain for use with the *Parity Signer* mobile app.  It utilizes static and video [QR bar codes](https://en.wikipedia.org/wiki/QR_code).
+The *Frequency Metadata Portal* is a website that shows users the latest metadata for the *Frequency* blockchain for use with the *Parity Vault* mobile app.  It utilizes static and video [QR bar codes](https://en.wikipedia.org/wiki/QR_code).
 
 The URL for accessing the portal is:
 
@@ -10,30 +10,29 @@ https://metadata.frequency.xyz
 
 The portal is intended for use by:
 - *Frequency* developers (to validate and sign metadata)
-- Council members, *Sudo* key holders and *Frequency* users (to sign transactions with the *Parity Signer* app)
+- Council members, *Sudo* key holders and *Frequency* users (to sign transactions with the *Parity Vault* app)
 
-*Parity Signer* mobile app (air-gapped wallet)
-https://www.parity.io/technologies/signer
+*Parity Vault* mobile app (air-gapped wallet)
+https://signer.parity.io
 
 ## CLI Command Definitions
 
 ```
-USAGE:
-    metadata-cli [OPTIONS] <SUBCOMMAND>
+Usage: metadata-cli [OPTIONS] <COMMAND>
 
-OPTIONS:
-    -c, --config <CONFIG>    Path to config file [default: config.toml]
-    -h, --help               Print help information
+Commands:
+  clean             Remove unused QR codes
+  collect           Generate json data file for frontend
+  sign              Sign unsigned QR codes
+  auto-sign         Update and autosign QR codes
+  update            Check updates
+  verify            Verify signed QR codes
+  check-deployment  Check if deployment is up to date
+  help              Print this message or the help of the given subcommand(s)
 
-SUBCOMMANDS:
-    auto-sign           Update and autosign QR codes
-    check-deployment    Check if deployment is up to date
-    clean               Remove unused QR codes
-    collect             Generate json data file for frontend
-    help                Print this message or the help of the given subcommand(s)
-    sign                Sign unsigned QR codes
-    update              Check updates
-    verify              Verify signed QR codes
+Options:
+  -c, --config <CONFIG>  Path to config file [default: config.toml]
+  -h, --help             Print help
 ```
 
 ### `% metadata-cli auto-sign`
@@ -81,9 +80,9 @@ SUBCOMMANDS:
 1. Obtains a list of unsigned QR image files in `public/qr`
 2. Iterates through the list of unsigned QR image files
     - Prompts user to select an unsigned QR image file to sign
-    - Displays preview of the selected file to scan with *Parity Signer* mobile app
+    - Displays preview of the selected file to scan with *Parity Vault* mobile app
         - On *macOS*, the *Preview* app can display the `.png` QR image file but not the `.apng` QR video file for the metadata.  The `.apng` can be opened with a browser (e.g. Google Chrome)
-    - Opens the computer's camera to scan the signed chain spec or metadata produced by *Parity Signer* mobile app
+    - Opens the computer's camera to scan the signed chain spec or metadata produced by *Parity Vault* mobile app
     - Deposits the signed chain spec or metadata as a QR image file in `public/qr`
 
 ### `% metadata-cli update`
