@@ -44,7 +44,7 @@ Options:
    - Generates a signed QR code for each chain spec
     - If the metadata version is not equal to the current version
         1. Generates a new video QR code
-        2. Inserts metadata into QR code
+        2. Inserts source info (type and block hash) into QR code
 
 ### `% metadata-cli check-deployment`
 1. Generates the contents of a `data.json` and compares the generated file with the hosted `data.json` stored at the root of the homepage specified in `package.json`; for example: https://metadata.frequency.xyz/data.json
