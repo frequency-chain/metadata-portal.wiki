@@ -82,7 +82,7 @@ Exports specifications and metadata for multiple chains defined in `config.toml`
     - Opens the computer's camera to scan the signed chain spec or metadata produced by *Parity Vault* mobile app
     - Deposits the signed chain spec or metadata as a QR image file in `public/qr`
 
-### `% metadata-cli update`
+### `% metadata-cli update` (manual signing only)
 1. This subcommand can update (for later manual signing) from either a live node or from the GitHub release assets. By default, it updates from a node.
     - To update from a node: `metadata-cli update -s node`
     - To update from GitHub: `metadata-cli update -s github`
