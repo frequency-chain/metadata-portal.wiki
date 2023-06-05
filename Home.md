@@ -67,16 +67,11 @@ This compares the a freshly generated `data.json` against the same file fetched 
 6. Iterates through each file to be removed and delete it
 
 ### `% metadata-cli collect`
-1. Fetches all spec and metadata QR codes
-2. Iterates through each chain in `config.toml`
-    - Fetches the chain specs and metadata
-    - Gets active metadata version
-    - Checks if there is an existing metadata QR image file
-    - Checks if there is an existing chainspec QR image file
-    - Determines if a metadata QR file is of a later version than the metadata currently deployed
-    - Updates a symlink to point to the latest metadata QR imagefile
-    - Builds a map containing the chain name to a list of spec values
-3. Writes the map to `public/data.json`
+Exports specifications and metadata for multiple chains defined in `config.toml` to the `data.json` file used by the web UI
+1. Retrieves the specifications and metadata for each chain
+2. Collects associated QR code images from the `public/qr` folder.
+3. Constructs an `ExportChainSpec` object for each chain.
+4. Serializes each object in the file, `public/data.json`
 
 ### `% metadata-cli sign`
 1. Obtains a list of unsigned QR image files in `public/qr`
