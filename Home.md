@@ -73,7 +73,7 @@ Exports specifications and metadata for multiple chains defined in `config.toml`
 3. Constructs an `ExportChainSpec` object for each chain.
 4. Serializes each object in the file, `public/data.json`
 
-### `% metadata-cli sign`
+### `% metadata-cli sign` (manual signing only)
 1. Obtains a list of unsigned QR image files in `public/qr`
 2. Iterates through the list of unsigned QR image files
     - Prompts user to select an unsigned QR image file to sign
